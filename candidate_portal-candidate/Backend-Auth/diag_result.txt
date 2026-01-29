@@ -1,0 +1,24 @@
+SCHEMA FOR superadmin.verification_education:
+COLUMN: id, TYPE: varchar(36), NULL: NO, KEY: PRI
+COLUMN: verification_id, TYPE: varchar(36), NULL: NO, KEY: MUL
+COLUMN: candidate_id, TYPE: varchar(36), NULL: NO, KEY: MUL
+COLUMN: education_type, TYPE: varchar(100), NULL: NO, KEY: 
+COLUMN: institution_name, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: course_name, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: year_of_passing, TYPE: varchar(100), NULL: YES, KEY: 
+COLUMN: percentage_marks, TYPE: decimal(5,2), NULL: YES, KEY: 
+COLUMN: document_url, TYPE: varchar(500), NULL: YES, KEY: 
+COLUMN: verification_text, TYPE: text, NULL: YES, KEY: 
+COLUMN: verified_by, TYPE: varchar(36), NULL: YES, KEY: MUL
+COLUMN: verified_at, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: is_verified, TYPE: tinyint(1), NULL: YES, KEY: 
+COLUMN: created_at, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: updated_at, TYPE: datetime, NULL: YES, KEY: 
+
+DATABASES:
+information_schema
+mysql
+performance_schema
+superadmin
+sys
+validptest

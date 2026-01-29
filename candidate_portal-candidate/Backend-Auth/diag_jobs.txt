@@ -1,0 +1,74 @@
+
+SCHEMA FOR superadmin.jobs:
+COLUMN: id, TYPE: varchar(36), NULL: NO, KEY: PRI
+COLUMN: title, TYPE: varchar(255), NULL: NO, KEY: 
+COLUMN: category, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: experience_min, TYPE: int, NULL: YES, KEY: 
+COLUMN: experience_max, TYPE: int, NULL: YES, KEY: 
+COLUMN: openings, TYPE: int, NULL: YES, KEY: 
+COLUMN: ctc_min, TYPE: decimal(10,2), NULL: YES, KEY: 
+COLUMN: ctc_max, TYPE: decimal(10,2), NULL: YES, KEY: 
+COLUMN: location, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: work_mode, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: job_type, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: application_deadline, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: priority_level, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: company, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: description, TYPE: text, NULL: YES, KEY: 
+COLUMN: skills, TYPE: text, NULL: YES, KEY: 
+COLUMN: education, TYPE: text, NULL: YES, KEY: 
+COLUMN: benefits, TYPE: text, NULL: YES, KEY: 
+COLUMN: tags, TYPE: text, NULL: YES, KEY: 
+COLUMN: apply_method, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: application_link, TYPE: varchar(500), NULL: YES, KEY: 
+COLUMN: job_status, TYPE: varchar(50), NULL: YES, KEY: MUL
+COLUMN: requirement_category, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: customer_reference_id, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: manager_name, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: spoc_email, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: spoc_phone, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: internal_remarks, TYPE: text, NULL: YES, KEY: 
+COLUMN: work_shift, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: notice_period, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: publish_platforms, TYPE: text, NULL: YES, KEY: 
+COLUMN: show_to_candidates, TYPE: tinyint(1), NULL: YES, KEY: MUL
+COLUMN: created_by, TYPE: varchar(36), NULL: YES, KEY: MUL
+COLUMN: views, TYPE: int, NULL: YES, KEY: 
+COLUMN: applications, TYPE: int, NULL: YES, KEY: 
+COLUMN: posted_at, TYPE: datetime, NULL: YES, KEY: MUL
+COLUMN: created_at, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: updated_at, TYPE: datetime, NULL: YES, KEY: 
+
+SCHEMA FOR superadmin.job_candidates:
+COLUMN: id, TYPE: varchar(36), NULL: NO, KEY: PRI
+COLUMN: job_id, TYPE: varchar(36), NULL: NO, KEY: MUL
+COLUMN: candidate_id, TYPE: varchar(36), NULL: NO, KEY: MUL
+COLUMN: status, TYPE: varchar(50), NULL: YES, KEY: MUL
+COLUMN: applied_at, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: created_at, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: updated_at, TYPE: datetime, NULL: YES, KEY: 
+
+SCHEMA FOR superadmin.candidates:
+COLUMN: id, TYPE: varchar(36), NULL: NO, KEY: PRI
+COLUMN: candidate_code, TYPE: varchar(20), NULL: YES, KEY: UNI
+COLUMN: name, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: email, TYPE: varchar(255), NULL: YES, KEY: UNI
+COLUMN: phone_number, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: mobile, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: vendor_id, TYPE: varchar(36), NULL: YES, KEY: MUL
+COLUMN: client_id, TYPE: varchar(36), NULL: YES, KEY: MUL
+COLUMN: status, TYPE: varchar(50), NULL: YES, KEY: 
+COLUMN: notes, TYPE: text, NULL: YES, KEY: 
+COLUMN: is_registered, TYPE: tinyint(1), NULL: YES, KEY: MUL
+COLUMN: otp, TYPE: varchar(6), NULL: YES, KEY: MUL
+COLUMN: otp_expires_at, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: college_name, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: education, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: address, TYPE: text, NULL: YES, KEY: 
+COLUMN: digital_cv, TYPE: varchar(255), NULL: YES, KEY: 
+COLUMN: verification_status, TYPE: varchar(50), NULL: YES, KEY: MUL
+COLUMN: is_deleted, TYPE: tinyint(1), NULL: YES, KEY: MUL
+COLUMN: deleted_at, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: last_login, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: created_at, TYPE: datetime, NULL: YES, KEY: 
+COLUMN: updated_at, TYPE: datetime, NULL: YES, KEY: 

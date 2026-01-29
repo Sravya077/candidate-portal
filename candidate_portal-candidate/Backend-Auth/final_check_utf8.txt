@@ -1,0 +1,8 @@
+﻿[Config] Access token expiration: 3600 seconds (60 minutes)
+Γ£à MySQL connection pool created successfully
+--- FINAL USERS LIST ---
+Total Count: 3
+- Kanduru Ruksana (ruksanakanduru@gmail.com) [Type: SUPERADMIN_USER]
+- Sravya (sravya@validprofile.com) [Type: SUPERADMIN_USER]
+- Super Admin (superadmin@exe.in) [Type: SUPERADMIN_USER]
+------------------------

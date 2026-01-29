@@ -1,0 +1,17 @@
+{
+    "verbose": true,
+    "ignoreRoot": [
+        ".git",
+        "node_modules"
+    ],
+    "ignore": [
+        "*.log",
+        "uploads/*",
+        "public/*",
+        "backend-auth/*.log"
+    ],
+    "watch": [
+        "src/"
+    ],
+    "ext": "js,mjs,cjs,json"
+}

@@ -1,0 +1,211 @@
+﻿
+> auth-service@1.0.0 dev
+> nodemon src/index.js
+
+[33m[nodemon] 3.1.11[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[32m[nodemon] starting `node src/index.js`[39m
+[Config] Access token expiration: 3600 seconds (60 minutes)
+Γ£à Razorpay configured: { keyId: 'rzp_test_RoH...', environment: 'TEST', secretLength: 24 }
+Γ£à MySQL connection pool created successfully
+[MongoDB] Attempting connection...
+[MongoDB] MONGODB_URI from env: NOT SET
+[MongoDB] MONGODB_URL from env: SET
+[MongoDB] Using URI: mongodb+srv://tommy:tommy%4012...
+[MongoDB] Database name: talentgrid
+[MongoDB] Connecting...
+≡ƒöä Initializing databases...
+Γ£à Superadmin organization already exists with UUID
+Γ£à Database created/verified: superadmin
+Γ£à All verification tables created for database: superadmin
+≡ƒôï Seeding permissions...
+Γ£à Found 43 existing permissions
+Γ£à Total permissions: 43
+≡ƒææ Creating SUPER_ADMIN role...
+Γ£à SUPER_ADMIN role already exists: f87ee2af-c0e0-4296-aeda-e6d7e7117dd2
+≡ƒæñ Creating ADMIN role...
+Γ£à ADMIN role already exists: 03c8859d-cd62-4a39-8b17-76cb59f5f343
+≡ƒæñ Creating SuperAdmin user...
+Γ£à User already exists: superadmin@exe.in
+Γ£à SuperAdmin user created with UUID: c9c83f48-87d6-4533-9a6c-5d562af83ede
+   Email: superadmin@exe.in
+   Password: Admin@123
+   TenantId: superadmin
+   Role: SUPER_ADMIN
+
+Γ£à ========================================
+Γ£à Database initialization complete!
+Γ£à ========================================
+Γ£à All tables dropped and recreated
+Γ£à Permissions seeded (43 permissions)
+Γ£à Roles created:
+   - SUPER_ADMIN (all permissions)
+   - ADMIN (all permissions)
+Γ£à User created:
+   - Email: superadmin@exe.in
+   - Password: Admin@123
+   - TenantId: superadmin
+   - Role: SUPER_ADMIN
+Γ£à ========================================
+≡ƒÜÇ Auth Service running on port 8001
+≡ƒôè Redis: Γ£à Running
+[MongoDB] Connection opened, verifying with ping...
+Γ£à Connected to MongoDB: talentgrid
+≡ƒìâ MongoDB: Γ£à Connected
+[Login] Attempting login for email: test_v10@example.com, tenantId: default
+[Login Info] password type: string, content: Admin@123
+[Login Debug] Admin login - using tenantId "default" as database name
+node.exe : [Login 
+Debug] Error in 
+admin login for 
+tenantId "default": 
+Database "default" 
+does not exist
+At line:1 char:1
++ & "C:\Program Files
+\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: ([Login    
+ Debug] E... does    
+ not exist:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+Error: Database 
+"default" does not 
+exist
+    at 
+getDBByTenantId (file
+:///C:/Users/ARSHAD%2
+0KONDURU/Desktop/Vali
+dProfile/Backend-Auth
+/src/db/mysql.js:174:
+13)
+    at process.proces
+sTicksAndRejections (
+node:internal/process
+/task_queues:103:5)
+    at async login (f
+ile:///C:/Users/ARSHA
+D%20KONDURU/Desktop/V
+alidProfile/Backend-A
+uth/src/services/auth
+Service.js:195:20)
+    at async file:///
+C:/Users/ARSHAD%20KON
+DURU/Desktop/ValidPro
+file/Backend-Auth/src
+/routes/authRoutes.js
+:108:22
+POST /auth/candidate/login 401 (28ms)
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/index.js`[39m
+[Config] Access token expiration: 3600 seconds (60 minutes)
+Γ£à Razorpay configured: { keyId: 'rzp_test_RoH...', environment: 'TEST', secretLength: 24 }
+Γ£à MySQL connection pool created successfully
+[MongoDB] Attempting connection...
+[MongoDB] MONGODB_URI from env: NOT SET
+[MongoDB] MONGODB_URL from env: SET
+[MongoDB] Using URI: mongodb+srv://tommy:tommy%4012...
+[MongoDB] Database name: talentgrid
+[MongoDB] Connecting...
+≡ƒöä Initializing databases...
+Γ£à Superadmin organization already exists with UUID
+Γ£à Database created/verified: superadmin
+Γ£à All verification tables created for database: superadmin
+≡ƒôï Seeding permissions...
+Γ£à Found 43 existing permissions
+Γ£à Total permissions: 43
+≡ƒææ Creating SUPER_ADMIN role...
+Γ£à SUPER_ADMIN role already exists: f87ee2af-c0e0-4296-aeda-e6d7e7117dd2
+≡ƒæñ Creating ADMIN role...
+Γ£à ADMIN role already exists: 03c8859d-cd62-4a39-8b17-76cb59f5f343
+≡ƒæñ Creating SuperAdmin user...
+Γ£à User already exists: superadmin@exe.in
+Γ£à SuperAdmin user created with UUID: c9c83f48-87d6-4533-9a6c-5d562af83ede
+   Email: superadmin@exe.in
+   Password: Admin@123
+   TenantId: superadmin
+   Role: SUPER_ADMIN
+
+Γ£à ========================================
+Γ£à Database initialization complete!
+Γ£à ========================================
+Γ£à All tables dropped and recreated
+Γ£à Permissions seeded (43 permissions)
+Γ£à Roles created:
+   - SUPER_ADMIN (all permissions)
+   - ADMIN (all permissions)
+Γ£à User created:
+   - Email: superadmin@exe.in
+   - Password: Admin@123
+   - TenantId: superadmin
+   - Role: SUPER_ADMIN
+Γ£à ========================================
+node:events:486
+      throw er; // 
+Unhandled 'error' 
+event
+      ^
+
+Error: listen 
+EADDRINUSE: address 
+already in use 
+:::8001
+    at Server.setupLi
+stenHandle [as 
+_listen2] 
+(node:net:1940:16)
+    at 
+listenInCluster 
+(node:net:1997:12)
+    at Server.listen 
+(node:net:2102:7)
+    at app.listen 
+(C:\Users\ARSHAD KOND
+URU\Desktop\ValidProf
+ile\Backend-Auth\node
+_modules\express\lib\
+application.js:635:24
+)
+    at startServer (f
+ile:///C:/Users/ARSHA
+D%20KONDURU/Desktop/V
+alidProfile/Backend-A
+uth/src/index.js:381:
+9)
+    at process.proces
+sTicksAndRejections (
+node:internal/process
+/task_queues:103:5)
+Emitted 'error' 
+event on Server 
+instance at:
+    at emitErrorNT 
+(node:net:1976:8)
+    at process.proces
+sTicksAndRejections (
+node:internal/process
+/task_queues:89:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 8001
+}
+
+Node.js v24.12.0
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m

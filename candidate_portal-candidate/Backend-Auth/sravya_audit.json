@@ -1,0 +1,46 @@
+{
+  "user": {
+    "id": "46408af1-0224-4340-bac5-438d1e76399d",
+    "username": "sravya",
+    "email": "sravya@validprofile.com",
+    "password_hash": "$2b$10$WDkce5uzkw0eJc8Eo0Gkc.Ux1jVEAQFYqPLUMhzmBObOmdSk7Cte2",
+    "name": "Sravya",
+    "phone_number": "9975937648",
+    "company_name": null,
+    "user_type": "SUPER_ADMIN",
+    "client_id": null,
+    "vendor_id": null,
+    "parent_user_id": null,
+    "status": "active",
+    "token_version": 1,
+    "failed_login_attempts": 0,
+    "locked_until": null,
+    "created_at": "2025-12-27T12:03:27.000Z",
+    "updated_at": "2025-12-28T04:44:16.000Z"
+  },
+  "links": [
+    {
+      "link": {
+        "id": "48e58550-d49d-4667-b7d3-3e01f31ff358",
+        "user_id": "46408af1-0224-4340-bac5-438d1e76399d",
+        "role_id": "f87ee2af-c0e0-4296-aeda-e6d7e7117dd2",
+        "client_id": null,
+        "vendor_id": null,
+        "assigned_at": "2025-12-27T12:03:27.000Z",
+        "created_at": "2025-12-27T12:03:27.000Z"
+      },
+      "role": {
+        "id": "f87ee2af-c0e0-4296-aeda-e6d7e7117dd2",
+        "name": "SUPER_ADMIN",
+        "scope_type": "SYSTEM",
+        "client_id": null,
+        "description": "Full access to all modules and data across all clients",
+        "status": "Active",
+        "meta": "{\"roleName\":\"SuperAdmin\",\"description\":\"Full platform access with all permissions enabled across every module.\",\"permissions\":{\"coreManagement\":{\"manageAdminAccounts\":true,\"manageEndUsers\":true,\"createAssignRoles\":true},\"coursesAndServices\":{\"viewFullCourseCatalog\":true,\"createNewCourses\":true,\"editExistingCourses\":true,\"deleteCourses\":true,\"manageCourseModulesContent\":true,\"manageCourseMediaAssets\":true,\"manageCoursePricingDiscounts\":true,\"scheduleCourseAvailability\":true,\"archiveRestoreCourses\":true,\"publishUnpublishCoursesServices\":true,\"viewCourseServiceAnalytics\":true,\"exportCourseDataReports\":true,\"viewAllWebinars\":true,\"createManageWebinars\":true,\"viewPodcastsLibrary\":true,\"createManagePodcasts\":true,\"viewJobPostings\":true,\"createManageJobPostings\":true,\"viewEventsWorkshops\":true,\"createManageEventsWorkshops\":true,\"promoteAllContent\":true},\"courseApplicantsEnrollment\":{\"viewCandidatesApplied\":true,\"approveRejectApplications\":true,\"manageEnrollmentsBatches\":true,\"lockApplicantData\":true,\"downloadExportApplicantData\":true,\"manageInternalNotes\":true,\"escalateIssuesFlagMisuse\":true,\"auditCandidateDataAccess\":true},\"verificationWorkflow\":{\"initiateVerification\":true,\"fillVerificationDetailsNotes\":true,\"initialVerification\":true,\"updateVerificationStatus\":true,\"requestReverification\":true,\"uploadSupportingDocuments\":true,\"assignVerifiersReviewers\":true,\"closeVerificationCases\":true},\"financialControls\":{\"viewPaymentDashboard\":true,\"processRefunds\":true,\"manageBillingConfiguration\":true},\"insightsReporting\":{\"viewReportsAnalytics\":true,\"exportPlatformData\":true,\"scheduleAutomatedReports\":true},\"platformAccess\":{\"viewEntireApplication\":true,\"readAllPlatformData\":true,\"createRecordsAcrossModules\":true,\"modifyPlatformSettings\":true,\"manageExternalIntegrations\":true}}}",
+        "permissions": null,
+        "created_at": "2025-12-26T05:29:08.000Z",
+        "updated_at": "2025-12-26T05:29:08.000Z"
+      }
+    }
+  ]
+}
