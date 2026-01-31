@@ -43,8 +43,8 @@ const Jobs = () => {
     queryFn: async () => {
       console.log('📡 Calling /jobs/candidate API to get ALL jobs (ONCE)...');
       const response = await jobsAPI.getJobs();
-      console.log('✅ Jobs API response received:', response?.jobs?.length || 0, 'jobs');
-      return response.jobs || [];
+      console.log('✅ Jobs API response received:', response?.data?.length || 0, 'jobs');
+      return response.data || [];
     },
     refetchOnWindowFocus: false,
     refetchOnMount: false,

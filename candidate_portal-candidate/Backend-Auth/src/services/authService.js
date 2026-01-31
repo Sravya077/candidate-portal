@@ -66,43 +66,41 @@ export async function login(username, password, tenantId, deviceInfo, options = 
       // Check if this is a candidate login
       if (options.allowedUserTypes && options.allowedUserTypes.includes('CANDIDATE')) {
         const candidateLoginCollection = await getCandidateLoginCollection();
+        console.log(`[DEBUG] Searching for candidate email: ${username}`);
         const candidateLogin = await findOne(candidateLoginCollection, { email: username });
 
         if (!candidateLogin) {
-          console.log(`[Login Debug] ❌ Candidate login not found: ${username}`);
+          console.log(`[DEBUG] ❌ Candidate login NOT found in 'candidatelogin' table for: ${username}`);
           throw new Error('Invalid credentials');
         }
+        console.log(`[DEBUG] ✅ Found candidate login record. ID: ${candidateLogin.id}, CandidateID: ${candidateLogin.candidate_id}`);
 
         // Get candidate record to build user-like object
         const candidatesCollection = await getCandidatesCollection('superadmin');
         const candidate = await findOne(candidatesCollection, { id: candidateLogin.candidate_id });
 
         if (!candidate) {
-          console.log(`[Login Debug] ❌ Candidate record not found for login: ${username}`);
+          console.log(`[DEBUG] ❌ Candidate profile record NOT found in 'candidates' table for ID: ${candidateLogin.candidate_id}`);
           throw new Error('Invalid credentials');
         }
+        console.log(`[DEBUG] ✅ Found candidate profile. is_registered: ${candidate.is_registered}`);
 
         // Check if candidate is registered
         if (!candidate.is_registered) {
-          console.log(`[Login Debug] ❌ Candidate not registered: ${username}`);
+          console.log(`[DEBUG] ❌ Candidate not registered: ${username}`);
           throw new Error('Candidate not registered. Please complete registration first.');
         }
 
-        // Build user-like object from candidate login
-        const user = {
-          id: candidate.id,
-          email: candidate.email,
-          name: candidate.name,
-          password_hash: candidateLogin.password_hash,
-          status: candidateLogin.status,
-          token_version: candidateLogin.token_version || 1,
-          failed_login_attempts: candidateLogin.failed_login_attempts || 0,
-          locked_until: candidateLogin.locked_until,
-          user_type: 'CANDIDATE'
-        };
+        console.log(`[DEBUG] Verifying password...`);
+        const passwordMatch = await bcrypt.compare(password, candidateLogin.password_hash);
+        console.log(`[DEBUG] Password match result: ${passwordMatch}`);
 
-        console.log(`[Login Debug] ✅ Candidate login found in superadmin database`);
-        return await proceedWithCandidateLogin(user, candidateLogin, 'superadmin', password, deviceInfo);
+        if (!passwordMatch) {
+          console.log(`[DEBUG] ❌ Password Mismatch! Input: ${password}, Hash: ${candidateLogin.password_hash.substring(0, 10)}...`);
+        } else {
+          console.log(`[DEBUG] ✅ Password Matched!`);
+        }
+        return await proceedWithCandidateLogin(null, candidateLogin, 'superadmin', password, deviceInfo);
       }
 
       // Regular superadmin user login
@@ -182,9 +180,28 @@ export async function login(username, password, tenantId, deviceInfo, options = 
 /**
  * Helper function to proceed with candidate login using candidatelogin table
  */
-async function proceedWithCandidateLogin(user, candidateLogin, tenantId, password, deviceInfo) {
-  const candidateId = user.id;
+/**
+ * Helper function to proceed with candidate login using candidatelogin table
+ */
+async function proceedWithCandidateLogin(userIgnored, candidateLogin, tenantId, password, deviceInfo) {
   const candidateLoginCollection = await getCandidateLoginCollection();
+
+  // Fetch the actual candidate profile to get name and valid ID
+  const candidatesCollection = await getCandidatesCollection();
+  const candidateProfile = await findOne(candidatesCollection, { id: candidateLogin.candidate_id });
+
+  if (!candidateProfile) {
+    throw new Error('Candidate profile not found');
+  }
+
+  // Construct a "user-like" object for the session
+  const user = {
+    id: candidateProfile.id,
+    name: candidateProfile.name,
+    email: candidateProfile.email,
+    user_type: 'CANDIDATE' // userType for session
+  };
+  const candidateId = user.id;
 
   // Check if account is locked
   if (candidateLogin.status === 'locked') {
